@@ -11,23 +11,49 @@
   <body>
     <link rel="stylesheet" href="kosar_stilus.css" />
     <main>
-      <header></header>
+      <header>
+        <div class="checkout-steps">
+          <div class="step active">
+            <div class="step-number">1</div>
+            <span>Kosár</span>
+          </div>
+
+          <div class="step-line"></div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <span>Szállítás &amp; Fizetés</span>
+          </div>
+
+          <div class="step-line"></div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <span>Cím megadása</span>
+          </div>
+        </div>
+      </header>
       <nav>
-        <div class="topnavsearch">
-          <a class="active" href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <input type="text" placeholder="Search.." />
-        </div>
-        <div class="topnavlogo">
-          <img src="" alt="logo" />
-        </div>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/products">Products</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+
+          <li class="search">
+            <form role="search" action="/search" method="get">
+              <label for="q" hidden>Search</label>
+              <input type="search" id="q" name="q" placeholder="Search..." />
+              <button type="submit">Search</button>
+            </form>
+          </li>
+        </ul>
       </nav>
       <article></article>
       <aside>
         <h1></h1>
       </aside>
-      <footer>Készítette: Jakab Gergő</footer>
+      <footer>TechTerra</footer> 
     </main>
   </body>
 </html>
