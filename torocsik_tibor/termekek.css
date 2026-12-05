@@ -1,0 +1,23 @@
+.termekek {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 40px;                            
+  padding: 40px;
+}
+
+.termekkep {
+  border: 1px solid #000;
+  background: #fff;
+}
+
+.termekkep img {
+  width: 200px;    
+  display: block;
+  border-bottom: 1px solid #000;
+}
+
+.leiras {
+  padding: 20px;
+  text-align: center;
+  margin: 0;
+}
