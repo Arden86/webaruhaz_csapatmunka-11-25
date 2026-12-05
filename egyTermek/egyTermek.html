@@ -5,15 +5,30 @@
     <meta name="description" content="" />
     <meta name="keywords" content="" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="egyTermek.css">
+    <link rel="stylesheet" href="egyTermek.css" />
     <title>Bicsák Bálint</title>
   </head>
   <body>
     <main>
       <header>
-        <h1><img src="favicon-16x16.png" alt="">TechTerra</h1>
+        <h1>TechTerra</h1>
       </header>
-      <nav></nav>
+      <nav>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/products">Products</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+
+          <li class="search">
+            <form role="search" action="/search" method="get">
+              <label for="q" hidden>Search</label>
+              <input type="search" id="q" name="q" placeholder="Search..." />
+              <button type="submit">Search</button>
+            </form>
+          </li>
+        </ul>
+      </nav>
       <article>
         <ul>
           <li><a href="#"> napok</a></li>
