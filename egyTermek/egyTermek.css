@@ -1,7 +1,7 @@
 main {
   display: grid;
   grid-template-areas: "h h h" "n n n" "ar as as" "f f f";
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 2fr 2fr;
 }
 header {
   display: grid;
@@ -15,14 +15,14 @@ article {
   display: grid;
   grid-area: ar;
 }
-article ul {
-    color: black;
+article li {
   display: grid;
   grid-template-columns: repeat(1, 1fx);
   text-decoration: none;
   font-style: none;
 }
 article a {
+  color: black;
   display: grid;
   grid-template-columns: repeat(1, 1fx);
   text-decoration: none;
@@ -35,4 +35,5 @@ aside {
 footer {
   display: grid;
   grid-area: f;
+  text-align: center;
 }
