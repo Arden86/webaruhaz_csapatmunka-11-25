@@ -15,12 +15,12 @@ article {
 }
 main {
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: 2fr;
   grid-template-areas:
-    "n n n"
-    "h h h"
-    "ar ar ar"
-    "f f f";
+    "n"
+    "h"
+    "ar"
+    "f";
 }
 .search {
   justify-self: right;
@@ -130,4 +130,9 @@ body {
   width: 40px;
   margin: 0 8px;
   flex-shrink: 1;
+}
+footer {
+  body {
+    background-image: url("Techterra_sotet.png");
+  }
 }
