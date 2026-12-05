@@ -12,24 +12,48 @@
     <link rel="stylesheet" href="kosar_stilus.css" />
     <main>
       <header>
-        <h5>1Kosár 2 Szállítás & Fizetés 3 Cím megadása</h5>
+        <div class="checkout-steps">
+          <div class="step active">
+            <div class="step-number">1</div>
+            <span>Kosár</span>
+          </div>
+
+          <div class="step-line"></div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <span>Szállítás &amp; Fizetés</span>
+          </div>
+
+          <div class="step-line"></div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <span>Cím megadása</span>
+          </div>
+        </div>
       </header>
       <nav>
         <ul>
-          <li><img src="" alt=""></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/products">Products</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+
+          <li class="search">
+            <form role="search" action="/search" method="get">
+              <label for="q" hidden>Search</label>
+              <input type="search" id="q" name="q" placeholder="Search..." />
+              <button type="submit">Search</button>
+            </form>
+          </li>
         </ul>
       </nav>
-      <article>
-        <table>
-          <thead>
-            <th></th>
-          </thead>
-        </table>
-      </article>
+      <article></article>
       <aside>
         <h1></h1>
       </aside>
-      <footer>Készítette: Jakab Gergő</footer>
+      <footer>TechTerra</footer> 
     </main>
   </body>
 </html>
