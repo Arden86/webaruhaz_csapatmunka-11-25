@@ -1,13 +1,41 @@
 body {
   margin: 0;
 }
+main{
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  grid-template-areas:
+            "h h h"
+            "n ar ar"
+            "f f f";
+}
 
-nav {
+header{
+  grid-area: h;
+}
+article{
+  grid-area: ar;
+}
+footer{
+  grid-area: f;
+}
+nav{
+  grid-area: n;
+}
+aside{
+  grid-area: as;
+}
+
+
+
+
+
+header {
   background: #0b1f1a;
   padding: 0 24px;
 }
 
-nav ul {
+header ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -17,7 +45,7 @@ nav ul {
   column-gap: 8px;
 }
 
-nav a {
+header a {
   display: block;
   padding: 15px;
   color: #f6f4ee;

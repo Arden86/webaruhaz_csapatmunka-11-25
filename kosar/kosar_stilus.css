@@ -1,5 +1,7 @@
 main {
   background-color: aquamarine;
+  margin: 5px;
+  max-width: 700px;
 }
 nav {
   grid-area: n;
@@ -117,11 +119,11 @@ body {
 }
 
 .step.active {
-  color: green;
+  color: rgb(44, 80, 44);
 }
 
 .step.active .step-number {
-  background: green;
+  background: rgb(63, 102, 63);
 }
 
 .step-line {
@@ -130,9 +132,4 @@ body {
   width: 40px;
   margin: 0 8px;
   flex-shrink: 1;
-}
-footer {
-  body {
-    background-image: url("Techterra_sotet.png");
-  }
 }
