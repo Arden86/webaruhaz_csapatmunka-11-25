@@ -1,0 +1,217 @@
+:root {
+  --accent: #7fd3ae;
+  --accent-dark: #1f7a55;
+  --accent-soft: #e6f7ef;
+  --ink: #14342a;
+  --bg: #f4faf7;
+  --line: #d5e8de;
+  --side: max(16px, calc((100% - 1400px) / 2));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Page layout (grid areas) ---------- */
+main {
+  display: grid;
+  grid-template-columns: var(--side) 230px minmax(0, 1fr) var(--side);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "header header  header  header"
+    ".      nav     content .";
+  column-gap: 24px;
+  min-height: 80vh;
+}
+
+/* ---------- Header ---------- */
+header {
+  grid-area: header;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  grid-template-areas: "logo search user";
+  align-items: center;
+  gap: 24px;
+  padding: 14px var(--side);
+  background: black;
+  box-shadow: 0 2px 6px rgba(20, 52, 42, .15);
+}
+
+header h1 { grid-area: logo; font-size: 28px; letter-spacing: -.5px; }
+
+header form {
+  grid-area: search;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+header form input {
+  min-width: 0;
+  padding: 11px 14px;
+  border: 2px solid #fff;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  font-size: 15px;
+}
+header form button {
+  padding: 0 22px;
+  border: 2px solid var(--ink);
+  border-radius: 0 6px 6px 0;
+  background: var(--ink);
+  color: var(--accent);
+  font-weight: bold;
+  cursor: pointer;
+}
+header form button:hover { background: #0c211b; }
+
+header p { grid-area: user; font-size: 14px; white-space: nowrap; }
+header p a:hover { text-decoration: underline; }
+
+/* ---------- Sidebar menu ---------- */
+nav {
+  grid-area: nav;
+  align-self: start;
+  position: sticky;
+  top: 16px;
+  margin: 16px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+nav ul {
+  list-style: none;
+  display: grid;
+}
+
+nav li + li { border-top: 1px solid var(--line); }
+
+nav a {
+  display: block;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+nav a:hover {
+  background: var(--accent-soft);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* ---------- Content ---------- */
+content {
+  grid-area: content;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+  align-content: start;
+  margin: 16px 0 32px;
+}
+
+/* Banner placeholder at the top of the content */
+content::before {
+  content: "Téli akciók – nézd meg az ajánlatainkat";
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: end;
+  min-height: 170px;
+  padding: 24px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, var(--accent), #b6ead2 60%, #e6f7ef);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+content h2 { grid-column: 1 / -1; font-size: 20px; margin-top: 8px; }
+
+/* Product card */
+article {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  row-gap: 8px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+article:hover { box-shadow: 0 4px 14px rgba(20, 52, 42, .12); }
+
+/* Image placeholder */
+article::before {
+  content: "";
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  background: var(--accent-soft);
+}
+
+article h3 { font-size: 15px; line-height: 1.3; }
+article p:nth-of-type(1) { font-size: 13px; color: var(--accent-dark); }
+article p:nth-of-type(2) { font-size: 20px; }
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: bold;
+  cursor: pointer;
+}
+article button:hover { background: #66c49b; }
+
+/* ---------- Footer ---------- */
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "links copy";
+  gap: 16px;
+  padding: 24px var(--side);
+  background: var(--ink);
+  color: var(--accent);
+  font-size: 14px;
+}
+footer p:nth-child(1) { grid-area: links; }
+footer p:nth-child(2) { grid-area: copy; }
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+    grid-template-areas:
+      "header header  header"
+      ".      nav     ."
+      ".      content .";
+    column-gap: 0;
+  }
+
+  header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo   user"
+      "search search";
+    gap: 12px;
+  }
+
+  nav { position: static; }
+  nav ul {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+  }
+  nav li + li { border-top: 0; border-left: 1px solid var(--line); }
+
+  footer {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "links"
+      "copy";
+  }
+}
