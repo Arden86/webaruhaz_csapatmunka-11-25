@@ -1,0 +1,24 @@
+main {
+}
+nav {
+  grid-area: n;
+}
+header {
+  grid-area: h;
+}
+footer {
+  grid-area: f;
+}
+article {
+  grid-area: ar;
+}
+main {
+  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-areas:
+    "n n n"
+    "h h h"
+    "ar ar ar"
+    "f f f";
+}
